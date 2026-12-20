@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { BadgeCheck, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { BadgeCheck, X } from "lucide-react";
 import { desaData, PerangkatDesa } from "@/data/desa";
 
 type BarisanPerangkat = PerangkatDesa & { src: string };
@@ -103,13 +103,6 @@ export default function PerangkatLineup() {
     };
   }, [updateScrollState]);
 
-  const scrollLineup = (direction: -1 | 1) => {
-    const node = scrollerRef.current;
-    if (!node) return;
-    const amount = Math.max(node.clientWidth * 0.7, 260);
-    node.scrollBy({ left: direction * amount, behavior: "smooth" });
-  };
-
   const handleSelect = (person: BarisanPerangkat) => {
     setSelectedPerson((prev) => (prev?.id === person.id ? null : person));
   };
@@ -190,36 +183,12 @@ export default function PerangkatLineup() {
             canScrollNext ? "opacity-100" : "opacity-0"
           }`}
         />
-
-        {/* Panah navigasi */}
-        <button
-          type="button"
-          onClick={() => scrollLineup(-1)}
-          disabled={!canScrollPrev}
-          aria-label="Lihat perangkat sebelumnya"
-          className={`absolute left-2 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-900/70 text-white shadow-lg backdrop-blur-md transition-all hover:border-blue-400/60 hover:bg-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:flex ${
-            canScrollPrev ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
-        >
-          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={() => scrollLineup(1)}
-          disabled={!canScrollNext}
-          aria-label="Lihat perangkat berikutnya"
-          className={`absolute right-2 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-slate-900/70 text-white shadow-lg backdrop-blur-md transition-all hover:border-blue-400/60 hover:bg-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 sm:flex ${
-            canScrollNext ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden="true" />
-        </button>
       </div>
 
       <p className="mt-4 text-center text-xs text-slate-500">
-        Geser barisan atau gunakan tombol panah untuk melihat perangkat lainnya.
-        Arahkan kursor ke foto untuk melihat warna, lalu klik untuk membuka
-        detail. Di HP: geser lalu ketuk foto untuk membuka detail.
+        Geser barisan untuk melihat perangkat lainnya. Arahkan kursor ke foto
+        untuk melihat warna, lalu klik untuk membuka detail. Di HP: geser lalu
+        ketuk foto untuk membuka detail.
       </p>
 
       {/* Tab Detail Perangkat Desa */}
