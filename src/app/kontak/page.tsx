@@ -1,27 +1,79 @@
 "use client";
 
 import { useState, FormEvent } from "react";
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, Copy, Check } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  Clock,
+  Send,
+  CheckCircle2,
+  Copy,
+  Check,
+  AlertCircle,
+  Loader2,
+} from "lucide-react";
 import { desaData } from "@/data/desa";
 
+type SubmitStatus = "idle" | "sending" | "success" | "error";
+
 export default function KontakPage() {
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>("idle");
   const [copied, setCopied] = useState(false);
   const [lastPayload, setLastPayload] = useState("");
   const [nama, setNama] = useState("");
   const [telepon, setTelepon] = useState("");
   const [kategori, setKategori] = useState("Aspirasi Pembangunan");
   const [pesan, setPesan] = useState("");
+  const [website, setWebsite] = useState("");
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const subject = `[${kategori}] Aspirasi Warga - ${nama}`;
+  const plainBody = `Nama Lengkap: ${nama}\nNomor Telepon / WhatsApp: ${telepon}\nKategori: ${kategori}\n\nIsi Aspirasi / Pengaduan:\n${pesan}`;
+  const mailtoHref = `mailto:${desaData.kontak.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(plainBody)}`;
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`[${kategori}] Aspirasi Warga - ${nama}`);
-    const plainBody = `Nama Lengkap: ${nama}\nNomor Telepon / WhatsApp: ${telepon}\nKategori: ${kategori}\n\nIsi Aspirasi / Pengaduan:\n${pesan}`;
-    const body = encodeURIComponent(plainBody);
-    setLastPayload(`Kepada: ${desaData.kontak.email}\nSubjek: [${kategori}] Aspirasi Warga - ${nama}\n\n${plainBody}`);
-    window.location.href = `mailto:${desaData.kontak.email}?subject=${subject}&body=${body}`;
-    setSubmitted(true);
+    if (status === "sending") return;
+
+    setLastPayload(
+      `Kepada: ${desaData.kontak.email}\nSubjek: ${subject}\n\n${plainBody}`,
+    );
     setCopied(false);
+    setStatus("sending");
+
+    try {
+      const res = await fetch(
+        `https://formsubmit.co/ajax/${desaData.kontak.email}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            Nama: nama,
+            "Nomor Telepon / WhatsApp": telepon,
+            Kategori: kategori,
+            "Isi Aspirasi / Pengaduan": pesan,
+            _subject: subject,
+            _template: "table",
+            _captcha: "false",
+            _honey: website,
+          }),
+        },
+      );
+      const data = await res.json().catch(() => null);
+      if (
+        !res.ok ||
+        data?.success === "false" ||
+        data?.success === false
+      ) {
+        throw new Error(data?.message || "Gagal mengirim aspirasi");
+      }
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
   };
 
   const handleCopy = async () => {
@@ -143,48 +195,99 @@ export default function KontakPage() {
                 {desaData.identitas.namaLengkap}.
               </p>
 
-              {submitted && (
-                <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900 space-y-3">
+              {status === "success" && (
+                <div
+                  role="status"
+                  className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900"
+                >
                   <div className="flex items-start gap-3">
                     <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-blue-600"
+                      className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
                       aria-hidden="true"
                     />
                     <div>
                       <p className="font-semibold">
-                        Aplikasi email Anda sedang dibuka.
+                        Aspirasi berhasil dikirim.
                       </p>
-                      <p className="mt-0.5 text-xs text-blue-800">
-                        Pastikan Anda menekan tombol <strong>Kirim</strong> di
-                        aplikasi email ke{" "}
+                      <p className="mt-0.5 text-xs text-emerald-800">
+                        Pesan Anda sudah terkirim ke email resmi desa{" "}
                         <span className="font-medium">
                           {desaData.kontak.email}
                         </span>
-                        . Jika tidak terbuka, salin teks laporan di bawah ini.
+                        . Terima kasih sudah menyampaikan aspirasi.
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100/60"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Teks Tersalin</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Salin Teks Aspirasi</span>
-                      </>
-                    )}
-                  </button>
+                </div>
+              )}
+
+              {status === "error" && (
+                <div
+                  role="alert"
+                  className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-900 space-y-3"
+                >
+                  <div className="flex items-start gap-3">
+                    <AlertCircle
+                      className="mt-0.5 h-5 w-5 shrink-0 text-red-600"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <p className="font-semibold">
+                        Aspirasi belum terkirim.
+                      </p>
+                      <p className="mt-0.5 text-xs text-red-800">
+                        Terjadi kendala saat mengirim ke email desa. Coba
+                        kirim ulang, atau kirim manual lewat aplikasi email /
+                        salin teks aspirasi di bawah ini ke{" "}
+                        <span className="font-medium">
+                          {desaData.kontak.email}
+                        </span>
+                        .
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={mailtoHref}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-red-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-red-700"
+                    >
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Buka Aplikasi Email</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopy}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-white px-4 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-100/60"
+                    >
+                      {copied ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Teks Tersalin</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Salin Teks Aspirasi</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    name="_honey"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label
@@ -271,10 +374,20 @@ export default function KontakPage() {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+                  disabled={status === "sending"}
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>Kirim Aspirasi</span>
+                  {status === "sending" ? (
+                    <Loader2
+                      className="h-4 w-4 animate-spin"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                  )}
+                  <span>
+                    {status === "sending" ? "Mengirim..." : "Kirim Aspirasi"}
+                  </span>
                 </button>
               </form>
             </div>

@@ -22,7 +22,7 @@ Portal pemerintahan desa resmi yang menggabungkan data administratif aktual Desa
 ## Operating Context
 
 - **Penggunaan:** Akses melalui perangkat mobile maupun desktop oleh warga desa dan pengunjung luar.
-- **Alur Layanan & Aspirasi:** Formulir di `/layanan` dan `/kontak` mengirim data teks langsung melalui `mailto:` ke `247006111113@student.unsil.ac.id`.
+- **Alur Layanan & Aspirasi:** Formulir pengajuan di `/layanan` mengirim data teks melalui `mailto:` ke `desacibungur@gmail.com`, sedangkan formulir aspirasi di `/kontak` dikirim langsung ke email desa melalui FormSubmit.
 - **Sumber Data Terpusat:** Seluruh konten statis dikelola terpusat di `src/data/desa.ts`.
 
 ## Capabilities and Constraints
