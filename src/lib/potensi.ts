@@ -20,7 +20,7 @@ export function buildWhatsAppUrl(item: PotensiItem) {
   )}`;
 }
 
-/** 6281234567890 -> +62 8123-4567-890 */
+/** 6285213601893 -> +62 852-1360-1893 */
 export function formatWhatsAppNumber(raw: string) {
   const digits = raw.replace(/\D/g, "");
   const local = digits.startsWith("62")
@@ -28,6 +28,9 @@ export function formatWhatsAppNumber(raw: string) {
     : digits.startsWith("0")
       ? digits.slice(1)
       : digits;
-  const groups = local.match(/.{1,4}/g) ?? [local];
+  const groups =
+    local.length >= 10
+      ? [local.slice(0, 3), local.slice(3, 7), local.slice(7)]
+      : (local.match(/.{1,4}/g) ?? [local]);
   return `+62 ${groups.join("-")}`;
 }

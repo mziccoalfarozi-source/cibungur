@@ -22,7 +22,7 @@ Portal pemerintahan desa resmi yang menggabungkan data administratif aktual Desa
 ## Operating Context
 
 - **Penggunaan:** Akses melalui perangkat mobile maupun desktop oleh warga desa dan pengunjung luar.
-- **Alur Layanan & Aspirasi:** Formulir pengajuan di `/layanan` membuka percakapan WhatsApp ke `+62 852-1360-1893` dengan teks pengajuan terisi otomatis, sedangkan formulir aspirasi di `/kontak` dikirim langsung ke email desa melalui Web3Forms.
+- **Alur Layanan & Aspirasi:** Tombol Ajukan Layanan Ini di `/layanan` dan nomor kontak desa langsung membuka percakapan WhatsApp ke `+62 852-1360-1893`; formulir aspirasi di `/kontak` dikirim langsung ke email desa melalui Web3Forms.
 - **Sumber Data Terpusat:** Seluruh konten statis dikelola terpusat di `src/data/desa.ts`.
 
 ## Capabilities and Constraints

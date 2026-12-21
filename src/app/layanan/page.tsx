@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, FormEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   ChevronDown,
@@ -9,51 +9,25 @@ import {
   FileCheck,
   Info,
   ArrowRight,
-  Send,
-  Copy,
-  Check,
+  MessageCircle,
 } from "lucide-react";
 import { desaData } from "@/data/desa";
+import { formatWhatsAppNumber } from "@/lib/potensi";
+
+const waNumber = formatWhatsAppNumber(desaData.kontak.whatsapp);
+
+function buildLayananWaUrl(namaLayanan: string) {
+  const text = `Halo Petugas Desa ${desaData.identitas.nama}, saya ingin mengajukan layanan "${namaLayanan}". Mohon informasi persyaratan dan prosedurnya.`;
+  return `https://wa.me/${desaData.kontak.whatsapp}?text=${encodeURIComponent(text)}`;
+}
 
 export default function LayananPage() {
   const [openId, setOpenId] = useState<string | null>(
     desaData.layanan[0]?.id ?? null
   );
 
-  const [nama, setNama] = useState("");
-  const [telepon, setTelepon] = useState("");
-  const [jenisLayanan, setJenisLayanan] = useState(
-    desaData.layanan[0]?.nama ?? ""
-  );
-  const [keterangan, setKeterangan] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [lastPayload, setLastPayload] = useState("");
-
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
-  };
-
-  const handlePilihLayanan = (namaLayanan: string) => {
-    setJenisLayanan(namaLayanan);
-    setSubmitted(false);
-    const formEl = document.getElementById("form-pengajuan");
-    formEl?.scrollIntoView({ behavior: "smooth" });
-  };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const plainBody = `Nama Lengkap: ${nama}\nNomor WhatsApp: ${telepon}\nJenis Layanan: ${jenisLayanan}\n\nKeterangan / Keperluan:\n${keterangan}`;
-    setLastPayload(`Kepada: WhatsApp +62 852-1360-1893\nSubjek: [Pengajuan Layanan] ${jenisLayanan} - ${nama}\n\n${plainBody}`);
-    window.location.href = `https://wa.me/${desaData.kontak.whatsapp}?text=${encodeURIComponent(`[Pengajuan Layanan] ${jenisLayanan} - ${nama}\n\n${plainBody}`)}`;
-    setSubmitted(true);
-    setCopied(false);
-  };
-
-  const handleCopy = async () => {
-    if (!lastPayload) return;
-    await navigator.clipboard.writeText(lastPayload);
-    setCopied(true);
   };
 
   return (
@@ -180,14 +154,15 @@ export default function LayananPage() {
                     </div>
 
                     <div className="flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => handlePilihLayanan(layanan.nama)}
+                      <a
+                        href={buildLayananWaUrl(layanan.nama)}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700"
                       >
                         <span>Ajukan Layanan Ini</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </button>
+                      </a>
                     </div>
                   </div>
                 )}
@@ -196,153 +171,33 @@ export default function LayananPage() {
           })}
         </div>
 
-        {/* Formulir Pengajuan Layanan (Teks -> WhatsApp) */}
+        {/* Kontak Pengajuan via WhatsApp */}
         <div
-          id="form-pengajuan"
+          id="pengajuan-whatsapp"
           className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs"
         >
-          <h2 className="text-xl font-bold text-slate-900">
-            Formulir Pengajuan Layanan Online
-          </h2>
-          <p className="mt-1.5 text-sm text-slate-600">
-            Isi data di bawah ini untuk mengajukan permohonan surat secara
-            daring. Petugas akan menghubungi Anda melalui WhatsApp untuk jadwal
-            pengambilan berkas.
-          </p>
-
-          {submitted && (
-            <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900 space-y-3">
-              <div className="flex items-start gap-3">
-                <CheckCircle2
-                  className="mt-0.5 h-5 w-5 shrink-0 text-blue-600"
-                  aria-hidden="true"
-                />
-                <div>
-                  <p className="font-semibold">
-                    Aplikasi WhatsApp Anda sedang dibuka.
-                  </p>
-                  <p className="mt-0.5 text-xs text-blue-800">
-                    Pastikan Anda menekan tombol <strong>Kirim</strong> di
-                    WhatsApp ke{" "}
-                    <span className="font-medium">+62 852-1360-1893</span>.
-                    Jika WhatsApp tidak terbuka, salin teks di bawah ini lalu
-                    kirim manual.
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-4 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100/60"
-              >
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Teks Tersalin</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Salin Teks Pengajuan</span>
-                  </>
-                )}
-              </button>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="space-y-1.5">
+              <h2 className="text-xl font-bold text-slate-900">
+                Pengajuan Layanan via WhatsApp
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-600">
+                Klik tombol <span className="font-semibold text-slate-900">Ajukan Layanan Ini</span>{" "}
+                pada layanan yang diinginkan, atau hubungi nomor WhatsApp
+                petugas desa. Harap membawa berkas asli/fotokopi saat
+                pengambilan surat di Balai Desa.
+              </p>
             </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="mt-6 space-y-5">
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              <div>
-                <label
-                  htmlFor="layanan-nama"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
-                >
-                  Nama Lengkap Pemohon
-                </label>
-                <input
-                  id="layanan-nama"
-                  type="text"
-                  required
-                  value={nama}
-                  onChange={(e) => setNama(e.target.value)}
-                  placeholder="Sesuai KTP"
-                  className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                />
-              </div>
-
-              <div>
-                <label
-                  htmlFor="layanan-telepon"
-                  className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
-                >
-                  Nomor WhatsApp
-                </label>
-                <input
-                  id="layanan-telepon"
-                  type="tel"
-                  inputMode="tel"
-                  pattern="[0-9+\-\s]{8,15}"
-                  required
-                  value={telepon}
-                  onChange={(e) => setTelepon(e.target.value)}
-                  placeholder="Contoh: 081234567890"
-                  className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="layanan-jenis"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
-              >
-                Jenis Layanan Surat
-              </label>
-              <select
-                id="layanan-jenis"
-                value={jenisLayanan}
-                onChange={(e) => setJenisLayanan(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-              >
-                {desaData.layanan.map((item) => (
-                  <option key={item.id} value={item.nama}>
-                    {item.nama}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label
-                htmlFor="layanan-keterangan"
-                className="block text-xs font-semibold uppercase tracking-wider text-slate-700"
-              >
-                Keterangan / Keperluan
-              </label>
-              <textarea
-                id="layanan-keterangan"
-                rows={4}
-                required
-                value={keterangan}
-                onChange={(e) => setKeterangan(e.target.value)}
-                placeholder="Tuliskan keperluan pengajuan surat serta alamat RT/RW Anda..."
-                className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20"
-              />
-            </div>
-
-            <p className="text-xs text-slate-500">
-              Pengajuan akan membuka WhatsApp ke nomor petugas desa. Harap tetap
-              membawa berkas asli/fotokopi saat pengambilan surat di Balai Desa.
-            </p>
-
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
+            <a
+              href={buildLayananWaUrl("administrasi kependudukan")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700"
             >
-              <Send className="h-4 w-4" aria-hidden="true" />
-              <span>Kirim Pengajuan</span>
-            </button>
-          </form>
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              <span>{waNumber}</span>
+            </a>
+          </div>
         </div>
 
         {/* CTA Bantuan */}
