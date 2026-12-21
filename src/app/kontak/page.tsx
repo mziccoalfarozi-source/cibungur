@@ -42,32 +42,25 @@ export default function KontakPage() {
     setStatus("sending");
 
     try {
-      const res = await fetch(
-        `https://formsubmit.co/ajax/${desaData.kontak.email}`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            Nama: nama,
-            "Nomor Telepon / WhatsApp": telepon,
-            Kategori: kategori,
-            "Isi Aspirasi / Pengaduan": pesan,
-            _subject: subject,
-            _template: "table",
-            _captcha: "false",
-            _honey: website,
-          }),
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
         },
-      );
+        body: JSON.stringify({
+          access_key: desaData.kontak.web3formsKey,
+          subject,
+          from_name: "Portal Desa Cibungur",
+          Nama: nama,
+          "Nomor Telepon / WhatsApp": telepon,
+          Kategori: kategori,
+          "Isi Aspirasi / Pengaduan": pesan,
+          botcheck: website,
+        }),
+      });
       const data = await res.json().catch(() => null);
-      if (
-        !res.ok ||
-        data?.success === "false" ||
-        data?.success === false
-      ) {
+      if (!res.ok || !data?.success) {
         throw new Error(data?.message || "Gagal mengirim aspirasi");
       }
       setStatus("success");
@@ -280,7 +273,7 @@ export default function KontakPage() {
                   <label htmlFor="website">Website</label>
                   <input
                     id="website"
-                    name="_honey"
+                    name="botcheck"
                     type="text"
                     tabIndex={-1}
                     autoComplete="off"

@@ -74,6 +74,7 @@ export const desaData = {
     telepon: "(0265) 541-045",
     whatsapp: "6281234567890",
     email: "desacibungur@gmail.com",
+    web3formsKey: "20b8a263-91df-4865-9358-05d24db66b48",
     website: "https://cibungur.desa.id",
     jamOperasional: [
       { hari: "Senin - Kamis", jam: "08.00 - 15.30 WIB" },
