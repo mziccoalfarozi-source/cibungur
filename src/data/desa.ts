@@ -108,10 +108,10 @@ export const desaData = {
     },
     {
       id: "umkm",
-      label: "UKM & BUMDes",
+      label: "UMKM & BUMDes",
       value: "6",
       unit: "Unit Usaha",
-      description: "5 kelompok usaha UKM, 1 BUMDes, serta 7 Kelompok Tani",
+      description: "5 kelompok usaha UMKM, 1 BUMDes, serta 7 Kelompok Tani",
     },
   ] as StatistikItem[],
   sambutan: {
