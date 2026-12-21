@@ -344,7 +344,7 @@ export const desaData = {
       nama: "Kerupuk Singkong Ijud",
       kategori: "UMKM",
       deskripsi:
-        "Kerupuk singkong renyah buatan Ijud dengan cita rasa gurih dan tekstur yang pas untuk camilan keluarga.",
+        "Kerupuk singkong renyah dengan cita rasa gurih dan tekstur yang pas untuk camilan keluarga.",
       lokasi: "Desa Cibungur, Kec. Parungponteng",
       hargaAtauInfo: "Harga via WhatsApp",
       whatsapp: "6281234567890",
