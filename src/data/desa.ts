@@ -72,7 +72,7 @@ export const desaData = {
   kontak: {
     alamat: "Jl. Raya Cibungur No. 12, Kec. Parungponteng, Kab. Tasikmalaya, Jawa Barat 46185",
     telepon: "(0265) 541-045",
-    whatsapp: "6281234567890",
+    whatsapp: "6285213601893",
     email: "desacibungur@gmail.com",
     web3formsKey: "20b8a263-91df-4865-9358-05d24db66b48",
     website: "https://cibungur.desa.id",

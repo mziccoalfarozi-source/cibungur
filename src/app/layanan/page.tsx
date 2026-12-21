@@ -43,13 +43,9 @@ export default function LayananPage() {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(
-      `[Pengajuan Layanan] ${jenisLayanan} - ${nama}`
-    );
     const plainBody = `Nama Lengkap: ${nama}\nNomor WhatsApp: ${telepon}\nJenis Layanan: ${jenisLayanan}\n\nKeterangan / Keperluan:\n${keterangan}`;
-    const body = encodeURIComponent(plainBody);
-    setLastPayload(`Kepada: ${desaData.kontak.email}\nSubjek: [Pengajuan Layanan] ${jenisLayanan} - ${nama}\n\n${plainBody}`);
-    window.location.href = `mailto:${desaData.kontak.email}?subject=${subject}&body=${body}`;
+    setLastPayload(`Kepada: WhatsApp +62 852-1360-1893\nSubjek: [Pengajuan Layanan] ${jenisLayanan} - ${nama}\n\n${plainBody}`);
+    window.location.href = `https://wa.me/${desaData.kontak.whatsapp}?text=${encodeURIComponent(`[Pengajuan Layanan] ${jenisLayanan} - ${nama}\n\n${plainBody}`)}`;
     setSubmitted(true);
     setCopied(false);
   };
@@ -200,7 +196,7 @@ export default function LayananPage() {
           })}
         </div>
 
-        {/* Formulir Pengajuan Layanan (Teks -> Gmail) */}
+        {/* Formulir Pengajuan Layanan (Teks -> WhatsApp) */}
         <div
           id="form-pengajuan"
           className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs"
@@ -223,14 +219,14 @@ export default function LayananPage() {
                 />
                 <div>
                   <p className="font-semibold">
-                    Aplikasi email Anda sedang dibuka.
+                    Aplikasi WhatsApp Anda sedang dibuka.
                   </p>
                   <p className="mt-0.5 text-xs text-blue-800">
                     Pastikan Anda menekan tombol <strong>Kirim</strong> di
-                    aplikasi email ke{" "}
-                    <span className="font-medium">{desaData.kontak.email}</span>
-                    . Jika aplikasi email tidak terbuka, salin teks di bawah ini
-                    lalu kirim manual.
+                    WhatsApp ke{" "}
+                    <span className="font-medium">+62 852-1360-1893</span>.
+                    Jika WhatsApp tidak terbuka, salin teks di bawah ini lalu
+                    kirim manual.
                   </p>
                 </div>
               </div>
@@ -335,8 +331,8 @@ export default function LayananPage() {
             </div>
 
             <p className="text-xs text-slate-500">
-              Pengajuan akan membuka aplikasi email Anda. Harap tetap membawa
-              berkas asli/fotokopi saat pengambilan surat di Balai Desa.
+              Pengajuan akan membuka WhatsApp ke nomor petugas desa. Harap tetap
+              membawa berkas asli/fotokopi saat pengambilan surat di Balai Desa.
             </p>
 
             <button
