@@ -375,8 +375,8 @@ export const desaData = {
       hargaAtauInfo: "Harga via WhatsApp",
       whatsapp: "6281234567890",
       pelakuUsaha: "Sale Pisang",
-      // Sementara memakai model Ijud sampai file model Sale Pisang tersedia.
-      model3d: "/models/kerupuk-singkong-ijud.glb",
+      gambar: "/images/produk/sale-pisang.png",
+      model3d: "/models/sale-pisang.glb",
     },
     {
       id: "pot-1",
