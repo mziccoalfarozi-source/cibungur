@@ -370,7 +370,7 @@ export const desaData = {
       nama: "Sale Pisang",
       kategori: "UMKM",
       deskripsi:
-        "Sale pisang khas Desa Cibungur yang manis, gurih, dan renyah, dibuat dari pisang pilihan.",
+        "Sale pisang khas Desa Cibungur yang manis, dan gurih dibuat dari pisang pilihan.",
       lokasi: "Desa Cibungur, Kec. Parungponteng",
       hargaAtauInfo: "Harga via WhatsApp",
       whatsapp: "6281234567890",
