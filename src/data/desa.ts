@@ -70,15 +70,16 @@ export const desaData = {
       "Mewujudkan tata kelola pemerintahan desa yang transparan, akuntabel, dan melayani seluruh lapisan masyarakat secara profesional.",
   },
   kontak: {
-    alamat: "Jl. Raya Cibungur No. 12, Kec. Parungponteng, Kab. Tasikmalaya, Jawa Barat 46185",
-    telepon: "(0265) 541-045",
+    alamat: "Jl. Cibalong - Derah KM. 9, Desa Cibungur, Kab. Tasikmalaya",
+    telepon: "0852-1360-1893 / 0823-2193-9111",
     whatsapp: "6285213601893",
+    whatsappAlt: "6282321939111",
     email: "desacibungur@gmail.com",
     web3formsKey: "20b8a263-91df-4865-9358-05d24db66b48",
     website: "https://cibungur.desa.id",
     jamOperasional: [
-      { hari: "Senin - Kamis", jam: "08.00 - 15.30 WIB" },
-      { hari: "Jumat", jam: "08.00 - 16.00 WIB" },
+      { hari: "Senin - Kamis", jam: "07.30 - 15.30 WIB" },
+      { hari: "Jumat", jam: "07.30 - 16.00 WIB" },
       { hari: "Sabtu - Minggu", jam: "Tutup (Layanan Darurat via WhatsApp)" },
     ],
     koordinatEmbed:

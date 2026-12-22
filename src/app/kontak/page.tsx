@@ -120,7 +120,7 @@ export default function KontakPage() {
                     aria-hidden="true"
                   />
                   <div>
-                    <p className="font-semibold text-slate-900">Telepon</p>
+                    <p className="font-semibold text-slate-900">Telepon / WhatsApp</p>
                     <p className="mt-0.5">{desaData.kontak.telepon}</p>
                   </div>
                 </li>

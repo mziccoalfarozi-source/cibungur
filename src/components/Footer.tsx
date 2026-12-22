@@ -1,6 +1,20 @@
 import Link from "next/link";
-import { MapPin, Phone, Mail, Clock, ArrowUpRight } from "lucide-react";
+import { MapPin, MessageCircle, Mail, Clock, ArrowUpRight } from "lucide-react";
 import { desaData } from "@/data/desa";
+
+const waNumbers = [
+  desaData.kontak.whatsapp,
+  desaData.kontak.whatsappAlt,
+];
+
+function formatLocalNumber(raw: string) {
+  const local = raw.startsWith("62") ? `0${raw.slice(2)}` : raw;
+  const digits = local.replace(/\D/g, "");
+  const groups = [digits.slice(0, 4), digits.slice(4, 8), digits.slice(8)].filter(
+    Boolean,
+  );
+  return groups.join("-");
+}
 
 export default function Footer() {
   return (
@@ -20,12 +34,26 @@ export default function Footer() {
                 />
                 <span>{desaData.kontak.alamat}</span>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone
-                  className="h-4 w-4 shrink-0 text-blue-600"
+              <li className="flex items-start gap-2.5">
+                <MessageCircle
+                  className="mt-0.5 h-4 w-4 shrink-0 text-blue-600"
                   aria-hidden="true"
                 />
-                <span>{desaData.kontak.telepon}</span>
+                <span className="flex flex-wrap items-center gap-x-1.5">
+                  {waNumbers.map((nomor, idx) => (
+                    <span key={nomor} className="inline-flex items-center gap-x-1.5">
+                      {idx > 0 && <span className="text-slate-400">/</span>}
+                      <a
+                        href={`https://wa.me/${nomor}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-blue-600 transition-colors"
+                      >
+                        {formatLocalNumber(nomor)}
+                      </a>
+                    </span>
+                  ))}
+                </span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail
