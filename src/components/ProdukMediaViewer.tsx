@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { Box, Image as ImageIcon, Rotate3d } from "lucide-react";
+import { Box, Image as ImageIcon, Pause, Play, Rotate3d } from "lucide-react";
 
 const Produk3DScene = dynamic(() => import("./Produk3DScene"), {
   ssr: false,
@@ -37,6 +37,7 @@ export default function ProdukMediaViewer({
   );
   const [modelState, setModelState] = useState<ModelState>("loading");
   const [attempt, setAttempt] = useState(0);
+  const [autoRotate, setAutoRotate] = useState(true);
 
   const activeMode: ViewMode =
     mode === "3d" && !hasModel
@@ -62,30 +63,20 @@ export default function ProdukMediaViewer({
     setAttempt((value) => value + 1);
   };
 
-  // Portrait frame suits product photos; 3D-only products keep the landscape frame.
-  const frameClass = hasImage
-    ? "relative mx-auto aspect-[4/5] w-full max-w-[400px] overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-slate-50 sm:max-w-[420px] lg:max-w-none"
-    : "relative h-[320px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-blue-50 via-white to-slate-50 sm:h-[360px] md:h-auto md:min-h-[400px]";
+  // Open media stage: no frame card, the product sits directly on the page background.
+  const frameClass =
+    "relative aspect-[4/3] w-full overflow-hidden";
 
   return (
     <div className={frameClass}>
-      {/* Decorative background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(40,102,235,0.2),transparent_60%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.3] [background-image:radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
-      />
 
       {activeMode === "gambar" && gambar ? (
         <Image
           src={gambar}
           alt={`Foto produk ${alt}`}
           fill
-          sizes="(min-width: 1024px) 560px, (min-width: 640px) 70vw, 92vw"
-          className="object-contain p-3 pt-14 drop-shadow-[0_18px_28px_rgba(15,23,42,0.16)] sm:p-4 sm:pt-16"
+          sizes="(min-width: 1024px) 640px, (min-width: 640px) 85vw, 100vw"
+          className="object-contain p-4 pb-20 drop-shadow-[0_18px_28px_rgba(15,23,42,0.16)] sm:p-6 sm:pb-20"
         />
       ) : activeMode === "3d" && src ? (
         modelState === "error" ? (
@@ -126,7 +117,7 @@ export default function ProdukMediaViewer({
             {/* Contact shadow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-[10%] left-1/2 h-8 w-[46%] -translate-x-1/2 rounded-[100%] bg-blue-900/10 blur-2xl"
+              className="pointer-events-none absolute bottom-[24%] left-1/2 h-8 w-[46%] -translate-x-1/2 rounded-[100%] bg-blue-900/10 blur-2xl"
             />
 
             <div className="absolute inset-0">
@@ -134,6 +125,7 @@ export default function ProdukMediaViewer({
                 key={attempt}
                 src={src}
                 alt={`Model 3D ${alt}`}
+                autoRotate={autoRotate}
                 onReady={handleReady}
                 onError={handleError}
               />
@@ -142,7 +134,7 @@ export default function ProdukMediaViewer({
             {/* Loading state */}
             <div
               aria-hidden={modelState === "ready"}
-              className={`pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-blue-50 via-white to-slate-50 transition-opacity duration-500 ${
+              className={`pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white/70 transition-opacity duration-500 ${
                 modelState === "ready" ? "opacity-0" : "opacity-100"
               }`}
             >
@@ -166,39 +158,71 @@ export default function ProdukMediaViewer({
         </div>
       )}
 
-      {/* Overlay: mode switch or single-mode badge */}
+      {/* Overlay: mode switch under the stage */}
       {canSwitch ? (
-        <div
-          role="group"
-          aria-label="Pilih tampilan produk"
-          className="absolute left-4 top-4 z-10 inline-flex items-center gap-1 rounded-full border border-white/70 bg-white/85 p-1 shadow-xs backdrop-blur-md"
-        >
-          <button
-            type="button"
-            aria-pressed={activeMode === "gambar"}
-            onClick={() => selectMode("gambar")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-              activeMode === "gambar"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
+        <div className="absolute inset-x-0 bottom-4 z-10 flex justify-center px-4">
+          <div
+            role="group"
+            aria-label="Pilih tampilan produk"
+            className="inline-flex items-center gap-1 rounded-full border border-white/80 bg-white/90 p-1 shadow-sm backdrop-blur-md"
           >
-            <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-            Gambar
-          </button>
-          <button
-            type="button"
-            aria-pressed={activeMode === "3d"}
-            onClick={() => selectMode("3d")}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-              activeMode === "3d"
-                ? "bg-blue-600 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            <Box className="h-3.5 w-3.5" aria-hidden="true" />
-            3D
-          </button>
+            <button
+              type="button"
+              aria-pressed={activeMode === "gambar"}
+              onClick={() => selectMode("gambar")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                activeMode === "gambar"
+                  ? "bg-blue-600 text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
+              Foto
+            </button>
+            <button
+              type="button"
+              aria-pressed={activeMode === "3d"}
+              onClick={() => selectMode("3d")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                activeMode === "3d"
+                  ? "bg-blue-600 text-white shadow-xs"
+                  : "text-slate-600 hover:text-slate-900"
+              }`}
+            >
+              <Box className="h-3.5 w-3.5" aria-hidden="true" />
+              3D
+            </button>
+            {activeMode === "3d" && modelState !== "error" && (
+              <>
+                <span
+                  className="mx-0.5 h-5 w-px bg-slate-200"
+                  aria-hidden="true"
+                />
+                <button
+                  type="button"
+                  onClick={() => setAutoRotate((value) => !value)}
+                  aria-pressed={autoRotate}
+                  aria-label={
+                    autoRotate
+                      ? "Hentikan putar otomatis"
+                      : "Aktifkan putar otomatis"
+                  }
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                    autoRotate
+                      ? "text-blue-700 hover:bg-blue-50"
+                      : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+                  }`}
+                >
+                  {autoRotate ? (
+                    <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span className="hidden sm:inline">Putar otomatis</span>
+                </button>
+              </>
+            )}
+          </div>
         </div>
       ) : hasModel || hasImage ? (
         <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/80 px-3.5 py-1.5 text-xs font-bold text-blue-700 shadow-xs backdrop-blur-md">

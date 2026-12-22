@@ -8,6 +8,7 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 interface Produk3DSceneProps {
   src: string;
   alt: string;
+  autoRotate?: boolean;
   onReady?: () => void;
   onError?: () => void;
 }
@@ -17,10 +18,16 @@ const NORMALIZED_SIZE = 2;
 export default function Produk3DScene({
   src,
   alt,
+  autoRotate = true,
   onReady,
   onError,
 }: Produk3DSceneProps) {
   const mountRef = useRef<HTMLDivElement>(null);
+  const autoRotateRef = useRef(autoRotate);
+
+  useEffect(() => {
+    autoRotateRef.current = autoRotate;
+  }, [autoRotate]);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -205,7 +212,7 @@ export default function Produk3DScene({
       const delta = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
 
-      if (loaded && !prefersReducedMotion && !dragging) {
+      if (loaded && !prefersReducedMotion && !dragging && autoRotateRef.current) {
         targetRotation += delta * 0.32;
       }
 

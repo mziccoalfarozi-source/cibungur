@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   Box,
@@ -208,7 +209,7 @@ export default function HomePage() {
               <AnimatedCard
                 key={item.id}
                 delay={idx * 0.07}
-                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all hover:border-blue-200 hover:shadow-sm"
+                className="group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs transition-all hover:border-blue-200 hover:shadow-sm"
               >
                 {item.kategori === "UMKM" &&
                   (item.model3d || item.gambar) && (
@@ -218,38 +219,57 @@ export default function HomePage() {
                       className="absolute inset-0 z-10 rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                     />
                   )}
-                <div>
-                  <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                    {item.kategori}
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-600">
-                    {item.nama}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {item.deskripsi}
-                  </p>
-                </div>
-                <div className="mt-6 pt-4 border-t border-slate-100 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
-                      {item.lokasi}
-                    </span>
-                    <span className="font-semibold text-slate-800">
-                      {item.hargaAtauInfo}
-                    </span>
-                  </div>
-                  {item.kategori === "UMKM" &&
-                    (item.model3d || item.gambar) && (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600">
-                        <Box className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Lihat Produk &amp; WhatsApp</span>
-                        <ArrowRight
-                          className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
+                {item.gambar && (
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-slate-100 bg-gradient-to-br from-blue-50 via-white to-slate-50">
+                    <Image
+                      src={item.gambar}
+                      alt={`Foto produk ${item.nama}`}
+                      fill
+                      sizes="(min-width: 768px) 360px, 100vw"
+                      className="object-contain p-5 drop-shadow-[0_14px_22px_rgba(15,23,42,0.14)] transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                    {item.model3d && (
+                      <span className="pointer-events-none absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/70 bg-white/90 px-3 py-1 text-[11px] font-bold text-blue-700 shadow-xs backdrop-blur">
+                        <Box className="h-3 w-3" aria-hidden="true" />
+                        Foto + 3D
                       </span>
                     )}
+                  </div>
+                )}
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                      {item.kategori}
+                    </span>
+                    <h3 className="mt-4 text-lg font-bold text-slate-900 transition-colors group-hover:text-blue-600">
+                      {item.nama}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      {item.deskripsi}
+                    </p>
+                  </div>
+                  <div className="mt-6 pt-4 border-t border-slate-100 space-y-3">
+                    <div className="flex items-center justify-between text-xs text-slate-500">
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5 text-blue-600" aria-hidden="true" />
+                        {item.lokasi}
+                      </span>
+                      <span className="font-semibold text-slate-800">
+                        {item.hargaAtauInfo}
+                      </span>
+                    </div>
+                    {item.kategori === "UMKM" &&
+                      (item.model3d || item.gambar) && (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600">
+                          <Box className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Lihat Produk &amp; WhatsApp</span>
+                          <ArrowRight
+                            className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      )}
+                  </div>
                 </div>
               </AnimatedCard>
             ))}
