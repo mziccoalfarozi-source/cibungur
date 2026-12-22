@@ -25,7 +25,7 @@ export interface BatasWilayah {
 export interface PotensiItem {
   id: string;
   nama: string;
-  kategori: "Wisata" | "UMKM" | "Pertanian";
+  kategori: "UMKM";
   deskripsi: string;
   lokasi: string;
   hargaAtauInfo: string;
@@ -377,50 +377,6 @@ export const desaData = {
       pelakuUsaha: "Sale Pisang",
       gambar: "/images/produk/sale-pisang.png",
       model3d: "/models/sale-pisang.glb",
-    },
-    {
-      id: "pot-1",
-      nama: "Taman Wisata Alam Situ Cibungur",
-      kategori: "Wisata",
-      deskripsi:
-        "Kawasan wisata danau alami yang dilengkapi dengan jalur pejalan kaki, saung keluarga, dan area kuliner tradisional khas Tasikmalaya.",
-      lokasi: "Dusun II, RW 04",
-      hargaAtauInfo: "Tiket Masuk Rp 10.000",
-      whatsapp: "6281234567891",
-      pelakuUsaha: "BUMDes Cibungur Mandiri",
-    },
-    {
-      id: "pot-4",
-      nama: "Agrowisata Kebun Jambu Kristal",
-      kategori: "Pertanian",
-      deskripsi:
-        "Lahan pertanian terpadu penghasil jambu kristal organik dengan kualitas premium dan layanan petik buah langsung di kebun.",
-      lokasi: "Dusun IV, RW 09",
-      hargaAtauInfo: "Rp 18.000 / kg",
-      whatsapp: "6281234567894",
-      pelakuUsaha: "Kelompok Tani Harapan Jaya",
-    },
-    {
-      id: "pot-5",
-      nama: "Beras Organik Padi Pandan Wangi",
-      kategori: "Pertanian",
-      deskripsi:
-        "Hasil panen petani lokal yang dibudidayakan secara ramah lingkungan tanpa pestisida kimia sintetis.",
-      lokasi: "Dusun IV, RT 28/RW 09",
-      hargaAtauInfo: "Rp 75.000 / 5 kg",
-      whatsapp: "6281234567895",
-      pelakuUsaha: "Gapoktan Tani Makmur",
-    },
-    {
-      id: "pot-6",
-      nama: "Kampung Kuliner Sore Cibungur",
-      kategori: "Wisata",
-      deskripsi:
-        "Pusat jajanan rakyat yang tertata rapi, menghadirkan beragam kuliner tradisional dan modern setiap akhir pekan.",
-      lokasi: "Lapangan Balai Desa",
-      hargaAtauInfo: "Buka Jumat - Minggu",
-      whatsapp: "6281234567896",
-      pelakuUsaha: "Paguyuban Pedagang Desa",
     },
   ] as PotensiItem[],
   berita: [

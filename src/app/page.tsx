@@ -186,11 +186,11 @@ export default function HomePage() {
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-                Ekonomi &amp; Pariwisata
+                Ekonomi &amp; UMKM
               </p>
               <AnimatedHeading
                 as="h2"
-                text="Potensi Unggulan Desa"
+                text="UMKM Unggulan Desa"
                 className="mt-1 text-2xl font-bold tracking-tight text-slate-900"
               />
             </div>
@@ -198,7 +198,7 @@ export default function HomePage() {
               href="/potensi"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700"
             >
-              <span>Lihat Semua Potensi</span>
+              <span>Lihat Semua UMKM</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

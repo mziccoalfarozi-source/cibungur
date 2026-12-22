@@ -106,7 +106,7 @@ async function UmkmDetail({ params }: UmkmDetailPageProps) {
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 transition-colors hover:text-blue-700"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          <span>Kembali ke Potensi &amp; UMKM</span>
+          <span>Kembali ke UMKM</span>
         </Link>
 
         <div className="mt-6 max-w-3xl">
@@ -229,7 +229,7 @@ async function UmkmDetail({ params }: UmkmDetailPageProps) {
               href="/potensi"
               className="hidden items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 sm:inline-flex"
             >
-              <span>Semua Potensi</span>
+              <span>Semua UMKM</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

@@ -1,69 +1,34 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Box, MapPin, MessageCircle, Tag } from "lucide-react";
-import { desaData, PotensiItem } from "@/data/desa";
+import { desaData } from "@/data/desa";
 import { buildWhatsAppUrl } from "@/lib/potensi";
 
-type KategoriFilter = "Semua" | "Wisata" | "UMKM" | "Pertanian";
-
-const kategoriList: KategoriFilter[] = ["Semua", "Wisata", "UMKM", "Pertanian"];
-
 export default function PotensiPage() {
-  const [selectedKategori, setSelectedKategori] =
-    useState<KategoriFilter>("Semua");
-
-  const filteredPotensi: PotensiItem[] =
-    selectedKategori === "Semua"
-      ? desaData.potensi
-      : desaData.potensi.filter((item) => item.kategori === selectedKategori);
-
   return (
     <div className="pb-20">
       {/* Header Halaman */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-4 pb-8">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-            Ekonomi &amp; Pariwisata Lokal
+            UMKM Lokal
           </p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-            Potensi &amp; UMKM {desaData.identitas.namaLengkap}
+            UMKM {desaData.identitas.namaLengkap}
           </h1>
           <p className="mt-3 text-base leading-relaxed text-slate-600">
-            Temukan beragam destinasi wisata, produk unggulan UMKM, serta hasil
-            pertanian berkualitas dari warga {desaData.identitas.namaLengkap}.
-            Klik produk UMKM untuk membuka halaman produk lengkap dengan foto
-            atau model 3D serta nomor WhatsApp pemilik usaha.
+            Temukan produk unggulan UMKM dari warga {desaData.identitas.namaLengkap}.
+            Klik produk untuk membuka halaman produk lengkap dengan foto atau
+            model 3D serta nomor WhatsApp pemilik usaha.
           </p>
-        </div>
-
-        {/* Filter Kategori Interaktif */}
-        <div className="mt-8 flex flex-wrap items-center gap-2">
-          {kategoriList.map((kategori) => {
-            const active = selectedKategori === kategori;
-            return (
-              <button
-                key={kategori}
-                type="button"
-                onClick={() => setSelectedKategori(kategori)}
-                className={`rounded-full px-5 py-2 text-sm font-semibold transition-colors ${
-                  active
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                }`}
-              >
-                {kategori}
-              </button>
-            );
-          })}
         </div>
       </section>
 
       {/* Grid Katalog */}
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredPotensi.map((item) => {
+          {desaData.potensi.map((item) => {
             const waUrl = buildWhatsAppUrl(item);
             const hasDetailPage =
               item.kategori === "UMKM" &&
